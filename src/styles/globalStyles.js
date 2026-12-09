@@ -2,64 +2,70 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-
   container: {
     flex: 1,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#F7F9FC',
   },
 
   header: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#FFFFFF',
     paddingTop: 55,
-    paddingBottom: 25,
-    paddingHorizontal: 20,
+    paddingBottom: 28,
+    paddingHorizontal: 24,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8EDF2',
   },
 
   headerTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+    fontSize: 30,
+    fontWeight: '700',
+    color: '#243B53',
+    letterSpacing: -1,
   },
 
   subtitle: {
-    fontSize: 15,
-    color: '#DBEAFE',
-    marginTop: 5,
+    fontSize: 14,
+    color: '#82909F',
+    marginTop: 6,
   },
 
   list: {
-    padding: 16,
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 30,
   },
 
   center: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
+    padding: 24,
+    backgroundColor: '#F7F9FC',
   },
 
   message: {
-    marginTop: 12,
+    marginTop: 14,
     color: '#64748B',
+    fontSize: 14,
   },
 
   error: {
     color: '#DC2626',
     textAlign: 'center',
-    marginBottom: 15,
+    marginBottom: 18,
   },
 
   button: {
-    backgroundColor: '#2563EB',
-    padding: 14,
-    borderRadius: 8,
+    backgroundColor: '#243B53',
+    paddingVertical: 13,
+    paddingHorizontal: 22,
+    borderRadius: 10,
   },
 
   buttonText: {
     color: '#FFFFFF',
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
-
 });
 
 export default styles;
