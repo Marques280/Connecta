@@ -21,6 +21,7 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  const [activeTab, setActiveTab] = useState('home');
 
   async function loadPosts(isRefresh = false) {
     if (isRefresh) {
@@ -70,11 +71,14 @@ export default function HomeScreen() {
     return (
       <View style={styles.center}>
         <Text style={styles.error}>{error}</Text>
+
         <TouchableOpacity
           style={styles.button}
           onPress={() => loadPosts()}
         >
-          <Text style={styles.buttonText}>Tentar novamente</Text>
+          <Text style={styles.buttonText}>
+            Tentar novamente
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -82,104 +86,227 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <View style={headerStyles.brandRow}>
-          <View style={headerStyles.logo}>
-            <Text style={headerStyles.logoText}>C</Text>
-          </View>
+      {activeTab === 'home' && (
+        <>
+          <View style={styles.header}>
+            <View style={headerStyles.brandRow}>
+              <View style={headerStyles.logo}>
+                <Text style={headerStyles.logoText}>C</Text>
+              </View>
 
-          <Text style={headerStyles.brandLabel}>
-            SEU ESPAÇO DIGITAL
-          </Text>
-        </View>
-
-        <Text style={styles.headerTitle}>Connecta.</Text>
-
-        <Text style={styles.subtitle}>
-          Suas informações em um só lugar.
-        </Text>
-
-        <View style={headerStyles.headerDecoration} />
-      </View>
-
-      <View style={headerStyles.content}>
-        <Text style={headerStyles.sectionTitle}>
-          Explorar publicações
-        </Text>
-
-        <Text style={headerStyles.sectionSubtitle}>
-          Encontre os conteúdos que você procura.
-        </Text>
-
-        <View style={headerStyles.searchContainer}>
-          <Text style={headerStyles.searchIcon}>⌕</Text>
-
-          <TextInput
-            style={headerStyles.searchInput}
-            placeholder="Buscar publicações..."
-            placeholderTextColor="#8493A8"
-            value={search}
-            onChangeText={setSearch}
-          />
-
-          {search.length > 0 && (
-            <TouchableOpacity onPress={() => setSearch('')}>
-              <Text style={headerStyles.clearButton}>✕</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-
-        <View style={headerStyles.resultsRow}>
-          <Text style={headerStyles.resultsLabel}>
-            Resultados encontrados
-          </Text>
-
-          <View style={headerStyles.countBadge}>
-            <Text style={headerStyles.countText}>
-              {filteredPosts.length}
-            </Text>
-          </View>
-        </View>
-      </View>
-
-      <FlatList
-        data={filteredPosts}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <PostCard post={item} />}
-        contentContainerStyle={styles.list}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => loadPosts(true)}
-            tintColor="#3978F6"
-            colors={['#3978F6', '#635BDB']}
-          />
-        }
-        ListEmptyComponent={
-          <View style={headerStyles.emptyContainer}>
-            <View style={headerStyles.emptyIcon}>
-              <Text style={headerStyles.emptyIconText}>⌕</Text>
+              <Text style={headerStyles.brandLabel}>
+                SEU ESPAÇO DIGITAL
+              </Text>
             </View>
 
-            <Text style={headerStyles.emptyTitle}>
-              Nenhum resultado encontrado
+            <Text style={styles.headerTitle}>
+              Connecta.
             </Text>
 
-            <Text style={headerStyles.emptyText}>
-              Tente buscar por outro termo.
+            <Text style={styles.subtitle}>
+              Suas informações em um só lugar.
             </Text>
 
-            {search.length > 0 && (
-              <TouchableOpacity onPress={() => setSearch('')}>
-                <Text style={headerStyles.clearSearch}>
-                  Limpar pesquisa
-                </Text>
-              </TouchableOpacity>
-            )}
+            <View style={headerStyles.headerDecoration} />
           </View>
-        }
-      />
+
+          <View style={headerStyles.content}>
+            <Text style={headerStyles.sectionTitle}>
+              Explorar publicações
+            </Text>
+
+            <Text style={headerStyles.sectionSubtitle}>
+              Encontre os conteúdos que você procura.
+            </Text>
+
+            <View style={headerStyles.searchContainer}>
+              <Text style={headerStyles.searchIcon}>⌕</Text>
+
+              <TextInput
+                style={headerStyles.searchInput}
+                placeholder="Buscar publicações..."
+                placeholderTextColor="#8493A8"
+                value={search}
+                onChangeText={setSearch}
+              />
+
+              {search.length > 0 && (
+                <TouchableOpacity
+                  onPress={() => setSearch('')}
+                >
+                  <Text style={headerStyles.clearButton}>
+                    ✕
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
+
+            <View style={headerStyles.resultsRow}>
+              <Text style={headerStyles.resultsLabel}>
+                Resultados encontrados
+              </Text>
+
+              <View style={headerStyles.countBadge}>
+                <Text style={headerStyles.countText}>
+                  {filteredPosts.length}
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          <FlatList
+            data={filteredPosts}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={({ item }) => (
+              <PostCard post={item} />
+            )}
+            contentContainerStyle={styles.list}
+            showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => loadPosts(true)}
+                tintColor="#3978F6"
+                colors={['#3978F6', '#635BDB']}
+              />
+            }
+            ListEmptyComponent={
+              <View style={headerStyles.emptyContainer}>
+                <View style={headerStyles.emptyIcon}>
+                  <Text style={headerStyles.emptyIconText}>
+                    ⌕
+                  </Text>
+                </View>
+
+                <Text style={headerStyles.emptyTitle}>
+                  Nenhum resultado encontrado
+                </Text>
+
+                <Text style={headerStyles.emptyText}>
+                  Tente buscar por outro termo.
+                </Text>
+
+                {search.length > 0 && (
+                  <TouchableOpacity
+                    onPress={() => setSearch('')}
+                  >
+                    <Text style={headerStyles.clearSearch}>
+                      Limpar pesquisa
+                    </Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            }
+          />
+        </>
+      )}
+
+      {activeTab === 'saved' && (
+        <View style={navigationStyles.placeholder}>
+          <View style={navigationStyles.placeholderIcon}>
+            <Text style={navigationStyles.placeholderIconText}>
+              ☆
+            </Text>
+          </View>
+
+          <Text style={navigationStyles.placeholderTitle}>
+            Publicações salvas
+          </Text>
+
+          <Text style={navigationStyles.placeholderText}>
+            Aqui ficarão suas publicações favoritas.
+          </Text>
+        </View>
+      )}
+
+      {activeTab === 'profile' && (
+        <View style={navigationStyles.placeholder}>
+          <View style={navigationStyles.placeholderIcon}>
+            <Text style={navigationStyles.placeholderIconText}>
+              ☺
+            </Text>
+          </View>
+
+          <Text style={navigationStyles.placeholderTitle}>
+            Meu perfil
+          </Text>
+
+          <Text style={navigationStyles.placeholderText}>
+            Em breve você poderá personalizar seu perfil.
+          </Text>
+        </View>
+      )}
+
+      <View style={navigationStyles.bottomBar}>
+        <TouchableOpacity
+          style={navigationStyles.navItem}
+          onPress={() => setActiveTab('home')}
+        >
+          <Text
+            style={[
+              navigationStyles.navIcon,
+              activeTab === 'home' && navigationStyles.activeIcon
+            ]}
+          >
+            ⌂
+          </Text>
+
+          <Text
+            style={[
+              navigationStyles.navLabel,
+              activeTab === 'home' && navigationStyles.activeLabel
+            ]}
+          >
+            Início
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={navigationStyles.navItem}
+          onPress={() => setActiveTab('saved')}
+        >
+          <Text
+            style={[
+              navigationStyles.navIcon,
+              activeTab === 'saved' && navigationStyles.activeIcon
+            ]}
+          >
+            ☆
+          </Text>
+
+          <Text
+            style={[
+              navigationStyles.navLabel,
+              activeTab === 'saved' && navigationStyles.activeLabel
+            ]}
+          >
+            Salvos
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={navigationStyles.navItem}
+          onPress={() => setActiveTab('profile')}
+        >
+          <Text
+            style={[
+              navigationStyles.navIcon,
+              activeTab === 'profile' && navigationStyles.activeIcon
+            ]}
+          >
+            ☺
+          </Text>
+
+          <Text
+            style={[
+              navigationStyles.navLabel,
+              activeTab === 'profile' && navigationStyles.activeLabel
+            ]}
+          >
+            Perfil
+          </Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -344,5 +471,83 @@ const headerStyles = {
     fontWeight: '700',
     fontSize: 13,
     marginTop: 18,
+  },
+};
+
+const navigationStyles = {
+  bottomBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#E1E8F2',
+    paddingTop: 10,
+    paddingBottom: 12,
+    paddingHorizontal: 12,
+  },
+
+  navItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 5,
+  },
+
+  navIcon: {
+    fontSize: 25,
+    color: '#8493A8',
+  },
+
+  activeIcon: {
+    color: '#3978F6',
+  },
+
+  navLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#8493A8',
+    marginTop: 4,
+  },
+
+  activeLabel: {
+    color: '#3978F6',
+    fontWeight: '800',
+  },
+
+  placeholder: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 30,
+  },
+
+  placeholderIcon: {
+    width: 76,
+    height: 76,
+    borderRadius: 24,
+    backgroundColor: '#DCE9FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 18,
+  },
+
+  placeholderIconText: {
+    fontSize: 38,
+    color: '#3978F6',
+  },
+
+  placeholderTitle: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#172B4D',
+  },
+
+  placeholderText: {
+    fontSize: 14,
+    color: '#8493A8',
+    textAlign: 'center',
+    marginTop: 8,
+    lineHeight: 22,
   },
 };
