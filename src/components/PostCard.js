@@ -32,6 +32,7 @@ export default function PostCard({ post }) {
 }
 
 const styles = StyleSheet.create({
+
   card: {
     backgroundColor: '#FFFFFF',
     padding: 18,
@@ -66,4 +67,5 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     marginTop: 12,
   },
+
 });
