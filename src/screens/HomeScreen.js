@@ -23,6 +23,21 @@ export default function HomeScreen() {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('home');
 
+  const [profileName, setProfileName] = useState(() => {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        return localStorage.getItem('connecta_profile_name') || 'Letícia';
+      }
+    } catch (err) {
+      console.log('Erro ao recuperar perfil:', err);
+    }
+
+    return 'Letícia';
+  });
+
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [editedName, setEditedName] = useState(profileName);
+
   const [savedIds, setSavedIds] = useState(() => {
     try {
       if (typeof localStorage !== 'undefined') {
@@ -79,6 +94,29 @@ export default function HomeScreen() {
 
       return updatedIds;
     });
+  }
+
+  function saveProfile() {
+    const name = editedName.trim();
+
+    if (!name) return;
+
+    setProfileName(name);
+    setEditedName(name);
+    setEditingProfile(false);
+
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('connecta_profile_name', name);
+      }
+    } catch (err) {
+      console.log('Erro ao salvar perfil:', err);
+    }
+  }
+
+  function cancelProfileEdit() {
+    setEditedName(profileName);
+    setEditingProfile(false);
   }
 
   const normalizeText = (text) =>
@@ -169,12 +207,8 @@ export default function HomeScreen() {
               />
 
               {search.length > 0 && (
-                <TouchableOpacity
-                  onPress={() => setSearch('')}
-                >
-                  <Text style={headerStyles.clearButton}>
-                    ✕
-                  </Text>
+                <TouchableOpacity onPress={() => setSearch('')}>
+                  <Text style={headerStyles.clearButton}>✕</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -215,9 +249,7 @@ export default function HomeScreen() {
             ListEmptyComponent={
               <View style={headerStyles.emptyContainer}>
                 <View style={headerStyles.emptyIcon}>
-                  <Text style={headerStyles.emptyIconText}>
-                    ⌕
-                  </Text>
+                  <Text style={headerStyles.emptyIconText}>⌕</Text>
                 </View>
 
                 <Text style={headerStyles.emptyTitle}>
@@ -229,9 +261,7 @@ export default function HomeScreen() {
                 </Text>
 
                 {search.length > 0 && (
-                  <TouchableOpacity
-                    onPress={() => setSearch('')}
-                  >
+                  <TouchableOpacity onPress={() => setSearch('')}>
                     <Text style={headerStyles.clearSearch}>
                       Limpar pesquisa
                     </Text>
@@ -285,9 +315,7 @@ export default function HomeScreen() {
             ListEmptyComponent={
               <View style={headerStyles.emptyContainer}>
                 <View style={headerStyles.emptyIcon}>
-                  <Text style={headerStyles.emptyIconText}>
-                    ☆
-                  </Text>
+                  <Text style={headerStyles.emptyIconText}>☆</Text>
                 </View>
 
                 <Text style={headerStyles.emptyTitle}>
@@ -313,20 +341,133 @@ export default function HomeScreen() {
       )}
 
       {activeTab === 'profile' && (
-        <View style={navigationStyles.placeholder}>
-          <View style={navigationStyles.placeholderIcon}>
-            <Text style={navigationStyles.placeholderIconText}>
-              ☺
+        <View style={profileStyles.container}>
+          <View style={profileStyles.header}>
+            <Text style={profileStyles.headerTitle}>
+              Meu perfil
+            </Text>
+
+            <Text style={profileStyles.headerSubtitle}>
+              Gerencie suas informações pessoais.
             </Text>
           </View>
 
-          <Text style={navigationStyles.placeholderTitle}>
-            Meu perfil
-          </Text>
+          <View style={profileStyles.content}>
+            <View style={profileStyles.profileCard}>
+              <View style={profileStyles.avatarContainer}>
+                <View style={profileStyles.avatar}>
+                  <Text style={profileStyles.avatarText}>
+                    {(profileName.trim()[0] || 'L').toUpperCase()}
+                  </Text>
+                </View>
 
-          <Text style={navigationStyles.placeholderText}>
-            Em breve você poderá personalizar seu perfil.
-          </Text>
+                <View style={profileStyles.onlineIndicator} />
+              </View>
+
+              {editingProfile ? (
+                <>
+                  <Text style={profileStyles.inputLabel}>
+                    Seu nome
+                  </Text>
+
+                  <TextInput
+                    style={profileStyles.nameInput}
+                    value={editedName}
+                    onChangeText={setEditedName}
+                    placeholder="Digite seu nome"
+                    placeholderTextColor="#8493A8"
+                    maxLength={40}
+                  />
+
+                  <View style={profileStyles.editButtons}>
+                    <TouchableOpacity
+                      style={profileStyles.cancelButton}
+                      onPress={cancelProfileEdit}
+                    >
+                      <Text style={profileStyles.cancelButtonText}>
+                        Cancelar
+                      </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={profileStyles.saveButton}
+                      onPress={saveProfile}
+                      disabled={!editedName.trim()}
+                    >
+                      <Text style={profileStyles.saveButtonText}>
+                        Salvar
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </>
+              ) : (
+                <>
+                  <Text style={profileStyles.name}>
+                    {profileName}
+                  </Text>
+
+                  <View style={profileStyles.memberBadge}>
+                    <Text style={profileStyles.memberBadgeText}>
+                      MEMBRO CONNECTA
+                    </Text>
+                  </View>
+
+                  <TouchableOpacity
+                    style={profileStyles.editButton}
+                    onPress={() => {
+                      setEditedName(profileName);
+                      setEditingProfile(true);
+                    }}
+                  >
+                    <Text style={profileStyles.editButtonText}>
+                      ✎  Editar perfil
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              )}
+            </View>
+
+            <View style={profileStyles.statsCard}>
+              <View style={profileStyles.statsIcon}>
+                <Text style={profileStyles.statsIconText}>☆</Text>
+              </View>
+
+              <View style={profileStyles.statsInfo}>
+                <Text style={profileStyles.statsLabel}>
+                  Publicações salvas
+                </Text>
+
+                <Text style={profileStyles.statsDescription}>
+                  Seus conteúdos favoritos.
+                </Text>
+              </View>
+
+              <Text style={profileStyles.statsNumber}>
+                {savedIds.length}
+              </Text>
+            </View>
+
+            <View style={profileStyles.infoCard}>
+              <Text style={profileStyles.infoTitle}>
+                Sobre o Connecta
+              </Text>
+
+              <Text style={profileStyles.infoText}>
+                Um espaço para explorar, organizar e guardar conteúdos
+                importantes em um só lugar.
+              </Text>
+
+              <View style={profileStyles.infoFooter}>
+                <Text style={profileStyles.infoBrand}>
+                  CONNECTA.
+                </Text>
+
+                <Text style={profileStyles.version}>
+                  Versão 1.0.0
+                </Text>
+              </View>
+            </View>
+          </View>
         </View>
       )}
 
@@ -589,6 +730,269 @@ const headerStyles = {
   },
 };
 
+const profileStyles = {
+  container: {
+    flex: 1,
+    backgroundColor: '#F1F5FB',
+  },
+
+  header: {
+    backgroundColor: '#172B4D',
+    paddingTop: 38,
+    paddingBottom: 65,
+    paddingHorizontal: 24,
+    borderBottomLeftRadius: 26,
+    borderBottomRightRadius: 26,
+  },
+
+  headerTitle: {
+    fontSize: 27,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+
+  headerSubtitle: {
+    fontSize: 13,
+    color: '#C5D5EE',
+    marginTop: 7,
+  },
+
+  content: {
+    paddingHorizontal: 20,
+    marginTop: -38,
+    paddingBottom: 20,
+  },
+
+  profileCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 22,
+    padding: 25,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E1E8F2',
+    shadowColor: '#172B4D',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    elevation: 3,
+  },
+
+  avatarContainer: {
+    position: 'relative',
+    marginBottom: 16,
+  },
+
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 32,
+    backgroundColor: '#3978F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 5,
+    borderColor: '#E5EEFF',
+  },
+
+  avatarText: {
+    fontSize: 43,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+
+  onlineIndicator: {
+    position: 'absolute',
+    width: 19,
+    height: 19,
+    borderRadius: 10,
+    backgroundColor: '#22C55E',
+    borderWidth: 3,
+    borderColor: '#FFFFFF',
+    right: 2,
+    bottom: 2,
+  },
+
+  name: {
+    fontSize: 23,
+    fontWeight: '800',
+    color: '#172B4D',
+    marginTop: 2,
+  },
+
+  memberBadge: {
+    backgroundColor: '#EAF1FF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+    marginTop: 10,
+  },
+
+  memberBadgeText: {
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    color: '#3978F6',
+  },
+
+  editButton: {
+    backgroundColor: '#3978F6',
+    paddingVertical: 12,
+    paddingHorizontal: 23,
+    borderRadius: 12,
+    marginTop: 20,
+  },
+
+  editButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+
+  inputLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#60728A',
+    marginBottom: 8,
+  },
+
+  nameInput: {
+    width: '100%',
+    height: 48,
+    backgroundColor: '#F1F5FB',
+    borderWidth: 1,
+    borderColor: '#DCE5F1',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    fontSize: 15,
+    color: '#172B4D',
+    textAlign: 'center',
+    outlineStyle: 'none',
+  },
+
+  editButtons: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 15,
+  },
+
+  cancelButton: {
+    paddingVertical: 11,
+    paddingHorizontal: 18,
+    borderRadius: 11,
+    backgroundColor: '#F1F5FB',
+  },
+
+  cancelButtonText: {
+    color: '#60728A',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+
+  saveButton: {
+    paddingVertical: 11,
+    paddingHorizontal: 23,
+    borderRadius: 11,
+    backgroundColor: '#3978F6',
+  },
+
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+
+  statsCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 18,
+    marginTop: 18,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E1E8F2',
+  },
+
+  statsIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 15,
+    backgroundColor: '#EAF1FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  statsIconText: {
+    fontSize: 29,
+    color: '#3978F6',
+  },
+
+  statsInfo: {
+    flex: 1,
+    marginLeft: 13,
+  },
+
+  statsLabel: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#172B4D',
+  },
+
+  statsDescription: {
+    fontSize: 11,
+    color: '#8493A8',
+    marginTop: 4,
+  },
+
+  statsNumber: {
+    fontSize: 25,
+    fontWeight: '800',
+    color: '#3978F6',
+  },
+
+  infoCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 20,
+    marginTop: 18,
+    borderWidth: 1,
+    borderColor: '#E1E8F2',
+  },
+
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#172B4D',
+  },
+
+  infoText: {
+    fontSize: 12,
+    color: '#60728A',
+    lineHeight: 20,
+    marginTop: 9,
+  },
+
+  infoFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: '#EDF1F7',
+    marginTop: 17,
+    paddingTop: 13,
+  },
+
+  infoBrand: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#3978F6',
+    letterSpacing: 1,
+  },
+
+  version: {
+    fontSize: 10,
+    color: '#8493A8',
+  },
+};
+
 const navigationStyles = {
   bottomBar: {
     flexDirection: 'row',
@@ -628,41 +1032,5 @@ const navigationStyles = {
   activeLabel: {
     color: '#3978F6',
     fontWeight: '800',
-  },
-
-  placeholder: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 30,
-  },
-
-  placeholderIcon: {
-    width: 76,
-    height: 76,
-    borderRadius: 24,
-    backgroundColor: '#DCE9FF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 18,
-  },
-
-  placeholderIconText: {
-    fontSize: 38,
-    color: '#3978F6',
-  },
-
-  placeholderTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: '#172B4D',
-  },
-
-  placeholderText: {
-    fontSize: 14,
-    color: '#8493A8',
-    textAlign: 'center',
-    marginTop: 8,
-    lineHeight: 22,
   },
 };
