@@ -58,7 +58,7 @@ export default function HomeScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#635BDB" />
+        <ActivityIndicator size="large" color="#3978F6" />
         <Text style={styles.message}>
           Preparando seu Connecta...
         </Text>
@@ -108,7 +108,7 @@ export default function HomeScreen() {
         </Text>
 
         <Text style={headerStyles.sectionSubtitle}>
-          Encontre conteúdos que você procura.
+          Encontre os conteúdos que você procura.
         </Text>
 
         <View style={headerStyles.searchContainer}>
@@ -117,7 +117,7 @@ export default function HomeScreen() {
           <TextInput
             style={headerStyles.searchInput}
             placeholder="Buscar publicações..."
-            placeholderTextColor="#999BB5"
+            placeholderTextColor="#8493A8"
             value={search}
             onChangeText={setSearch}
           />
@@ -131,7 +131,7 @@ export default function HomeScreen() {
 
         <View style={headerStyles.resultsRow}>
           <Text style={headerStyles.resultsLabel}>
-            Resultados da busca
+            Resultados encontrados
           </Text>
 
           <View style={headerStyles.countBadge}>
@@ -152,8 +152,8 @@ export default function HomeScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => loadPosts(true)}
-            tintColor="#635BDB"
-            colors={['#635BDB', '#3978F6']}
+            tintColor="#3978F6"
+            colors={['#3978F6', '#635BDB']}
           />
         }
         ListEmptyComponent={
@@ -195,7 +195,7 @@ const headerStyles = {
     width: 34,
     height: 34,
     borderRadius: 11,
-    backgroundColor: '#635BDB',
+    backgroundColor: '#3978F6',
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
@@ -211,15 +211,15 @@ const headerStyles = {
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1.8,
-    color: '#9291B5',
+    color: '#C5D5EE',
   },
 
   headerDecoration: {
     position: 'absolute',
-    width: 90,
+    width: 75,
     height: 5,
     borderRadius: 5,
-    backgroundColor: '#E9E8FF',
+    backgroundColor: '#3978F6',
     bottom: 12,
     right: 24,
   },
@@ -233,12 +233,12 @@ const headerStyles = {
   sectionTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#30345B',
+    color: '#172B4D',
   },
 
   sectionSubtitle: {
     fontSize: 13,
-    color: '#9293B0',
+    color: '#8493A8',
     marginTop: 5,
     marginBottom: 18,
   },
@@ -248,11 +248,11 @@ const headerStyles = {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E5E4FA',
+    borderColor: '#DCE5F1',
     borderRadius: 14,
     paddingHorizontal: 15,
     height: 54,
-    shadowColor: '#635BDB',
+    shadowColor: '#172B4D',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.05,
     shadowRadius: 8,
@@ -261,19 +261,19 @@ const headerStyles = {
 
   searchIcon: {
     fontSize: 25,
-    color: '#635BDB',
+    color: '#3978F6',
     marginRight: 10,
   },
 
   searchInput: {
     flex: 1,
     fontSize: 14,
-    color: '#30345B',
+    color: '#172B4D',
     outlineStyle: 'none',
   },
 
   clearButton: {
-    color: '#9293B0',
+    color: '#8493A8',
     fontSize: 17,
     padding: 5,
   },
@@ -288,12 +288,12 @@ const headerStyles = {
   resultsLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#77799A',
+    color: '#60728A',
     marginRight: 9,
   },
 
   countBadge: {
-    backgroundColor: '#E9E8FF',
+    backgroundColor: '#DCE9FF',
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 8,
@@ -302,7 +302,7 @@ const headerStyles = {
   countText: {
     fontSize: 11,
     fontWeight: '800',
-    color: '#635BDB',
+    color: '#3978F6',
   },
 
   emptyContainer: {
@@ -314,8 +314,8 @@ const headerStyles = {
   emptyIcon: {
     width: 64,
     height: 64,
-    borderRadius: 22,
-    backgroundColor: '#E9E8FF',
+    borderRadius: 20,
+    backgroundColor: '#DCE9FF',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
@@ -323,19 +323,19 @@ const headerStyles = {
 
   emptyIconText: {
     fontSize: 38,
-    color: '#635BDB',
+    color: '#3978F6',
   },
 
   emptyTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#30345B',
+    color: '#172B4D',
     textAlign: 'center',
   },
 
   emptyText: {
     fontSize: 13,
-    color: '#9293B0',
+    color: '#8493A8',
     marginTop: 7,
   },
 
