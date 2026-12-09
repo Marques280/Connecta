@@ -38,9 +38,12 @@ export default function PostCard({ post }) {
       </Text>
 
       <View style={styles.footer}>
-        <Text style={styles.category}>
-          PUBLICAÇÃO
-        </Text>
+        <View style={styles.categoryBadge}>
+          <Text style={styles.category}>
+            PUBLICAÇÃO
+          </Text>
+        </View>
+
         <Text style={styles.readMore}>
           Connecta
         </Text>
@@ -53,10 +56,15 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
     padding: 20,
-    borderRadius: 16,
+    borderRadius: 18,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#E8EDF2',
+    borderColor: '#E5E4FA',
+    shadowColor: '#635BDB',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    elevation: 2,
   },
 
   top: {
@@ -66,18 +74,18 @@ const styles = StyleSheet.create({
   },
 
   avatar: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#E8F0F5',
+    width: 44,
+    height: 44,
+    borderRadius: 15,
+    backgroundColor: '#E9E8FF',
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   avatarText: {
-    color: '#243B53',
+    color: '#635BDB',
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '800',
   },
 
   userInfo: {
@@ -86,19 +94,19 @@ const styles = StyleSheet.create({
   },
 
   userName: {
-    color: '#243B53',
+    color: '#30345B',
     fontSize: 14,
     fontWeight: '700',
   },
 
   date: {
-    color: '#94A3B8',
+    color: '#9293B0',
     fontSize: 12,
     marginTop: 3,
   },
 
   menu: {
-    color: '#94A3B8',
+    color: '#9293B0',
     fontSize: 20,
     letterSpacing: 2,
   },
@@ -106,7 +114,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#243B53',
+    color: '#30345B',
     lineHeight: 26,
     marginBottom: 10,
     textTransform: 'capitalize',
@@ -114,7 +122,7 @@ const styles = StyleSheet.create({
 
   body: {
     fontSize: 14,
-    color: '#64748B',
+    color: '#77799A',
     lineHeight: 23,
   },
 
@@ -125,19 +133,26 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: '#F0EFFB',
+  },
+
+  categoryBadge: {
+    backgroundColor: '#EEF0FF',
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 8,
   },
 
   category: {
     fontSize: 10,
-    fontWeight: '700',
-    color: '#80B7A5',
+    fontWeight: '800',
+    color: '#635BDB',
     letterSpacing: 1,
   },
 
   readMore: {
     fontSize: 12,
-    color: '#82909F',
-    fontWeight: '600',
+    color: '#3978F6',
+    fontWeight: '700',
   },
 });
