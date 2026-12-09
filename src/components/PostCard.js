@@ -4,10 +4,11 @@ import React from 'react';
 import {
   View,
   Text,
-  StyleSheet
+  StyleSheet,
+  TouchableOpacity
 } from 'react-native';
 
-export default function PostCard({ post }) {
+export default function PostCard({ post, isSaved, onToggleSave }) {
   return (
     <View style={styles.card}>
       <View style={styles.top}>
@@ -26,7 +27,18 @@ export default function PostCard({ post }) {
           </Text>
         </View>
 
-        <Text style={styles.menu}>•••</Text>
+        <TouchableOpacity
+          style={styles.favoriteButton}
+          onPress={onToggleSave}
+          activeOpacity={0.7}
+        >
+          <Text style={[
+            styles.favoriteIcon,
+            isSaved && styles.favoriteActive
+          ]}>
+            {isSaved ? '★' : '☆'}
+          </Text>
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.title}>
@@ -107,10 +119,22 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
 
-  menu: {
+  favoriteButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: '#F1F5FB',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  favoriteIcon: {
+    fontSize: 26,
     color: '#8493A8',
-    fontSize: 20,
-    letterSpacing: 2,
+  },
+
+  favoriteActive: {
+    color: '#F5A623',
   },
 
   title: {
