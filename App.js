@@ -1,13 +1,7 @@
 
-{
-  "expo": {
-    "name": "DataView",
-    "slug": "dataview",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "web": {
-      "output": "single"
-    }
-  }
+import React from 'react';
+import HomeScreen from './src/screens/HomeScreen';
+
+export default function App() {
+  return <HomeScreen />;
 }
