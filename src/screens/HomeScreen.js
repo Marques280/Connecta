@@ -23,6 +23,19 @@ export default function HomeScreen() {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('home');
 
+  const [savedIds, setSavedIds] = useState(() => {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const stored = localStorage.getItem('connecta_saved_posts');
+        return stored ? JSON.parse(stored) : [];
+      }
+    } catch (err) {
+      console.log('Erro ao recuperar favoritos:', err);
+    }
+
+    return [];
+  });
+
   async function loadPosts(isRefresh = false) {
     if (isRefresh) {
       setRefreshing(true);
@@ -47,6 +60,27 @@ export default function HomeScreen() {
     loadPosts();
   }, []);
 
+  function toggleSave(postId) {
+    setSavedIds((currentIds) => {
+      const updatedIds = currentIds.includes(postId)
+        ? currentIds.filter((id) => id !== postId)
+        : [...currentIds, postId];
+
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem(
+            'connecta_saved_posts',
+            JSON.stringify(updatedIds)
+          );
+        }
+      } catch (err) {
+        console.log('Erro ao salvar favoritos:', err);
+      }
+
+      return updatedIds;
+    });
+  }
+
   const normalizeText = (text) =>
     text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -54,6 +88,10 @@ export default function HomeScreen() {
     normalizeText(post.title + ' ' + post.body).includes(
       normalizeText(search)
     )
+  );
+
+  const savedPosts = posts.filter((post) =>
+    savedIds.includes(post.id)
   );
 
   if (loading) {
@@ -158,7 +196,11 @@ export default function HomeScreen() {
             data={filteredPosts}
             keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => (
-              <PostCard post={item} />
+              <PostCard
+                post={item}
+                isSaved={savedIds.includes(item.id)}
+                onToggleSave={() => toggleSave(item.id)}
+              />
             )}
             contentContainerStyle={styles.list}
             showsVerticalScrollIndicator={false}
@@ -202,21 +244,72 @@ export default function HomeScreen() {
       )}
 
       {activeTab === 'saved' && (
-        <View style={navigationStyles.placeholder}>
-          <View style={navigationStyles.placeholderIcon}>
-            <Text style={navigationStyles.placeholderIconText}>
-              ☆
+        <>
+          <View style={headerStyles.savedHeader}>
+            <Text style={headerStyles.sectionTitle}>
+              Publicações salvas
             </Text>
+
+            <Text style={headerStyles.sectionSubtitle}>
+              Seus conteúdos favoritos em um só lugar.
+            </Text>
+
+            <View style={headerStyles.resultsRow}>
+              <Text style={headerStyles.resultsLabel}>
+                Favoritos
+              </Text>
+
+              <View style={headerStyles.countBadge}>
+                <Text style={headerStyles.countText}>
+                  {savedPosts.length}
+                </Text>
+              </View>
+            </View>
           </View>
 
-          <Text style={navigationStyles.placeholderTitle}>
-            Publicações salvas
-          </Text>
+          <FlatList
+            data={savedPosts}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={({ item }) => (
+              <PostCard
+                post={item}
+                isSaved={savedIds.includes(item.id)}
+                onToggleSave={() => toggleSave(item.id)}
+              />
+            )}
+            contentContainerStyle={[
+              styles.list,
+              savedPosts.length === 0 && { flexGrow: 1 }
+            ]}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              <View style={headerStyles.emptyContainer}>
+                <View style={headerStyles.emptyIcon}>
+                  <Text style={headerStyles.emptyIconText}>
+                    ☆
+                  </Text>
+                </View>
 
-          <Text style={navigationStyles.placeholderText}>
-            Aqui ficarão suas publicações favoritas.
-          </Text>
-        </View>
+                <Text style={headerStyles.emptyTitle}>
+                  Nenhum favorito ainda
+                </Text>
+
+                <Text style={headerStyles.emptyText}>
+                  Toque na estrela de uma publicação para salvá-la aqui.
+                </Text>
+
+                <TouchableOpacity
+                  style={headerStyles.exploreButton}
+                  onPress={() => setActiveTab('home')}
+                >
+                  <Text style={headerStyles.exploreButtonText}>
+                    Explorar publicações
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            }
+          />
+        </>
       )}
 
       {activeTab === 'profile' && (
@@ -357,6 +450,12 @@ const headerStyles = {
     paddingBottom: 5,
   },
 
+  savedHeader: {
+    paddingHorizontal: 20,
+    paddingTop: 35,
+    paddingBottom: 5,
+  },
+
   sectionTitle: {
     fontSize: 20,
     fontWeight: '800',
@@ -464,6 +563,8 @@ const headerStyles = {
     fontSize: 13,
     color: '#8493A8',
     marginTop: 7,
+    textAlign: 'center',
+    lineHeight: 21,
   },
 
   clearSearch: {
@@ -471,6 +572,20 @@ const headerStyles = {
     fontWeight: '700',
     fontSize: 13,
     marginTop: 18,
+  },
+
+  exploreButton: {
+    backgroundColor: '#3978F6',
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    borderRadius: 12,
+    marginTop: 20,
+  },
+
+  exploreButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '700',
   },
 };
 
