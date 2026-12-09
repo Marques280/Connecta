@@ -1,9 +1,10 @@
+
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F7F9FC',
+    backgroundColor: '#F5F6FF',
   },
 
   header: {
@@ -12,19 +13,19 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
     paddingHorizontal: 24,
     borderBottomWidth: 1,
-    borderBottomColor: '#E8EDF2',
+    borderBottomColor: '#E9E8FF',
   },
 
   headerTitle: {
     fontSize: 30,
-    fontWeight: '700',
-    color: '#243B53',
+    fontWeight: '800',
+    color: '#635BDB',
     letterSpacing: -1,
   },
 
   subtitle: {
     fontSize: 14,
-    color: '#82909F',
+    color: '#77799A',
     marginTop: 6,
   },
 
@@ -39,12 +40,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: '#F7F9FC',
+    backgroundColor: '#F5F6FF',
   },
 
   message: {
     marginTop: 14,
-    color: '#64748B',
+    color: '#77799A',
     fontSize: 14,
   },
 
@@ -55,10 +56,10 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: '#243B53',
+    backgroundColor: '#635BDB',
     paddingVertical: 13,
     paddingHorizontal: 22,
-    borderRadius: 10,
+    borderRadius: 12,
   },
 
   buttonText: {
