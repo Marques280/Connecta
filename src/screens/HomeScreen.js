@@ -58,8 +58,10 @@ export default function HomeScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#2563EB" />
-        <Text style={styles.message}>Carregando publicações...</Text>
+        <ActivityIndicator size="large" color="#635BDB" />
+        <Text style={styles.message}>
+          Preparando seu Connecta...
+        </Text>
       </View>
     );
   }
@@ -68,7 +70,10 @@ export default function HomeScreen() {
     return (
       <View style={styles.center}>
         <Text style={styles.error}>{error}</Text>
-        <TouchableOpacity style={styles.button} onPress={() => loadPosts()}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => loadPosts()}
+        >
           <Text style={styles.buttonText}>Tentar novamente</Text>
         </TouchableOpacity>
       </View>
@@ -78,36 +83,63 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Connecta</Text>
+        <View style={headerStyles.brandRow}>
+          <View style={headerStyles.logo}>
+            <Text style={headerStyles.logoText}>C</Text>
+          </View>
+
+          <Text style={headerStyles.brandLabel}>
+            SEU ESPAÇO DIGITAL
+          </Text>
+        </View>
+
+        <Text style={styles.headerTitle}>Connecta.</Text>
+
         <Text style={styles.subtitle}>
-          Suas informações em um só lugar
+          Suas informações em um só lugar.
         </Text>
+
+        <View style={headerStyles.headerDecoration} />
       </View>
 
-      <View style={{ paddingHorizontal: 16, paddingTop: 18 }}>
-        <TextInput
-          style={{
-            backgroundColor: '#FFFFFF',
-            padding: 15,
-            borderRadius: 10,
-            borderWidth: 1,
-            borderColor: '#E2E8F0',
-            fontSize: 15,
-          }}
-          placeholder="Buscar publicações..."
-          placeholderTextColor="#94A3B8"
-          value={search}
-          onChangeText={setSearch}
-        />
-
-        <Text style={{
-          color: '#64748B',
-          fontSize: 13,
-          marginTop: 12,
-          marginBottom: 4,
-        }}>
-          {filteredPosts.length} publicações encontradas
+      <View style={headerStyles.content}>
+        <Text style={headerStyles.sectionTitle}>
+          Explorar publicações
         </Text>
+
+        <Text style={headerStyles.sectionSubtitle}>
+          Encontre conteúdos que você procura.
+        </Text>
+
+        <View style={headerStyles.searchContainer}>
+          <Text style={headerStyles.searchIcon}>⌕</Text>
+
+          <TextInput
+            style={headerStyles.searchInput}
+            placeholder="Buscar publicações..."
+            placeholderTextColor="#999BB5"
+            value={search}
+            onChangeText={setSearch}
+          />
+
+          {search.length > 0 && (
+            <TouchableOpacity onPress={() => setSearch('')}>
+              <Text style={headerStyles.clearButton}>✕</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        <View style={headerStyles.resultsRow}>
+          <Text style={headerStyles.resultsLabel}>
+            Resultados da busca
+          </Text>
+
+          <View style={headerStyles.countBadge}>
+            <Text style={headerStyles.countText}>
+              {filteredPosts.length}
+            </Text>
+          </View>
+        </View>
       </View>
 
       <FlatList
@@ -115,22 +147,202 @@ export default function HomeScreen() {
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => <PostCard post={item} />}
         contentContainerStyle={styles.list}
+        showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => loadPosts(true)}
+            tintColor="#635BDB"
+            colors={['#635BDB', '#3978F6']}
           />
         }
         ListEmptyComponent={
-          <Text style={{
-            textAlign: 'center',
-            color: '#64748B',
-            marginTop: 30,
-          }}>
-            Nenhuma publicação encontrada.
-          </Text>
+          <View style={headerStyles.emptyContainer}>
+            <View style={headerStyles.emptyIcon}>
+              <Text style={headerStyles.emptyIconText}>⌕</Text>
+            </View>
+
+            <Text style={headerStyles.emptyTitle}>
+              Nenhum resultado encontrado
+            </Text>
+
+            <Text style={headerStyles.emptyText}>
+              Tente buscar por outro termo.
+            </Text>
+
+            {search.length > 0 && (
+              <TouchableOpacity onPress={() => setSearch('')}>
+                <Text style={headerStyles.clearSearch}>
+                  Limpar pesquisa
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
         }
       />
     </View>
   );
 }
+
+const headerStyles = {
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+
+  logo: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    backgroundColor: '#635BDB',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+
+  logoText: {
+    color: '#FFFFFF',
+    fontSize: 21,
+    fontWeight: '800',
+  },
+
+  brandLabel: {
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.8,
+    color: '#9291B5',
+  },
+
+  headerDecoration: {
+    position: 'absolute',
+    width: 90,
+    height: 5,
+    borderRadius: 5,
+    backgroundColor: '#E9E8FF',
+    bottom: 12,
+    right: 24,
+  },
+
+  content: {
+    paddingHorizontal: 20,
+    paddingTop: 25,
+    paddingBottom: 5,
+  },
+
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#30345B',
+  },
+
+  sectionSubtitle: {
+    fontSize: 13,
+    color: '#9293B0',
+    marginTop: 5,
+    marginBottom: 18,
+  },
+
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E5E4FA',
+    borderRadius: 14,
+    paddingHorizontal: 15,
+    height: 54,
+    shadowColor: '#635BDB',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+
+  searchIcon: {
+    fontSize: 25,
+    color: '#635BDB',
+    marginRight: 10,
+  },
+
+  searchInput: {
+    flex: 1,
+    fontSize: 14,
+    color: '#30345B',
+    outlineStyle: 'none',
+  },
+
+  clearButton: {
+    color: '#9293B0',
+    fontSize: 17,
+    padding: 5,
+  },
+
+  resultsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 20,
+    marginBottom: 8,
+  },
+
+  resultsLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#77799A',
+    marginRight: 9,
+  },
+
+  countBadge: {
+    backgroundColor: '#E9E8FF',
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 8,
+  },
+
+  countText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#635BDB',
+  },
+
+  emptyContainer: {
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 45,
+  },
+
+  emptyIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 22,
+    backgroundColor: '#E9E8FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
+
+  emptyIconText: {
+    fontSize: 38,
+    color: '#635BDB',
+  },
+
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#30345B',
+    textAlign: 'center',
+  },
+
+  emptyText: {
+    fontSize: 13,
+    color: '#9293B0',
+    marginTop: 7,
+  },
+
+  clearSearch: {
+    color: '#635BDB',
+    fontWeight: '700',
+    fontSize: 13,
+    marginTop: 18,
+  },
+};
