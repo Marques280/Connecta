@@ -59,11 +59,13 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#E5E4FA',
-    shadowColor: '#635BDB',
+    borderColor: '#E1E8F2',
+    borderLeftWidth: 4,
+    borderLeftColor: '#3978F6',
+    shadowColor: '#172B4D',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06,
-    shadowRadius: 12,
+    shadowRadius: 10,
     elevation: 2,
   },
 
@@ -76,14 +78,14 @@ const styles = StyleSheet.create({
   avatar: {
     width: 44,
     height: 44,
-    borderRadius: 15,
-    backgroundColor: '#E9E8FF',
+    borderRadius: 14,
+    backgroundColor: '#E5EEFF',
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   avatarText: {
-    color: '#635BDB',
+    color: '#3978F6',
     fontSize: 17,
     fontWeight: '800',
   },
@@ -94,19 +96,19 @@ const styles = StyleSheet.create({
   },
 
   userName: {
-    color: '#30345B',
+    color: '#172B4D',
     fontSize: 14,
     fontWeight: '700',
   },
 
   date: {
-    color: '#9293B0',
+    color: '#8493A8',
     fontSize: 12,
     marginTop: 3,
   },
 
   menu: {
-    color: '#9293B0',
+    color: '#8493A8',
     fontSize: 20,
     letterSpacing: 2,
   },
@@ -114,7 +116,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#30345B',
+    color: '#172B4D',
     lineHeight: 26,
     marginBottom: 10,
     textTransform: 'capitalize',
@@ -122,7 +124,7 @@ const styles = StyleSheet.create({
 
   body: {
     fontSize: 14,
-    color: '#77799A',
+    color: '#60728A',
     lineHeight: 23,
   },
 
@@ -133,11 +135,11 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: '#F0EFFB',
+    borderTopColor: '#EDF1F7',
   },
 
   categoryBadge: {
-    backgroundColor: '#EEF0FF',
+    backgroundColor: '#EAF1FF',
     paddingVertical: 6,
     paddingHorizontal: 10,
     borderRadius: 8,
@@ -146,13 +148,13 @@ const styles = StyleSheet.create({
   category: {
     fontSize: 10,
     fontWeight: '800',
-    color: '#635BDB',
+    color: '#3978F6',
     letterSpacing: 1,
   },
 
   readMore: {
     fontSize: 12,
-    color: '#3978F6',
+    color: '#635BDB',
     fontWeight: '700',
   },
 });
